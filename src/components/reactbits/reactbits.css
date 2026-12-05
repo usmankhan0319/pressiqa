@@ -1,0 +1,128 @@
+/*
+  React Bits adaptations (src/components/reactbits). Rules here never hide content by default:
+  the server HTML is always fully visible, and every motion rule sits behind
+  prefers-reduced-motion: no-preference. The CMS animation switches arrive as data attributes on the
+  [data-site-theme] wrapper (see src/components/theme/css.ts animationAttrs):
+    data-anim="off"       everything static
+    data-anim-hero="off"  hero text effects static
+  The client hooks (useAnimationsEnabled) read the same settings from AnimationContext.
+*/
+
+/* ── BlurText: per-word blur-in for headings below the fold ─────────────────────────────── */
+.rb-blur-word {
+  display: inline-block;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-rb-blur="armed"] .rb-blur-word {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(0.3em);
+  }
+  [data-rb-blur="in"] .rb-blur-word {
+    transition:
+      opacity calc(0.9s * var(--anim-scale, 1)) var(--ease-out-quint),
+      filter calc(0.9s * var(--anim-scale, 1)) var(--ease-out-quint),
+      transform calc(0.9s * var(--anim-scale, 1)) var(--ease-out-quint);
+    transition-delay: calc(var(--rb-i, 0) * 45ms * var(--anim-scale, 1));
+  }
+}
+
+/* ── ShinyText / GradientText: clipped-gradient text ────────────────────────────────────── */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .rb-shiny,
+  .rb-gradient {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .rb-shiny {
+    /* A narrow champagne highlight that sweeps across gold text, then rests. */
+    background-image: linear-gradient(110deg, var(--rb-base, var(--color-gold)) 42%, var(--rb-shine, var(--color-ivory)) 50%, var(--rb-base, var(--color-gold)) 58%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+  }
+  .rb-gradient {
+    background-image: linear-gradient(100deg, var(--color-gold) 0%, var(--color-gold-2) 30%, var(--color-accent-2) 60%, var(--color-gold) 100%);
+    background-size: 300% 100%;
+    background-position: 0% 50%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rb-shiny {
+    animation: rb-shine calc(6s * var(--anim-scale, 1)) var(--ease-out-quint) 1.2s infinite;
+  }
+  .rb-gradient {
+    animation: rb-gradient calc(14s * var(--anim-scale, 1)) ease-in-out infinite alternate;
+  }
+}
+@keyframes rb-shine {
+  0% { background-position: 100% 0; }
+  35%, 100% { background-position: 0% 0; }
+}
+@keyframes rb-gradient {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.rb-shiny[data-rb-paused],
+.rb-gradient[data-rb-paused] {
+  animation-play-state: paused;
+}
+[data-anim="off"] :is(.rb-shiny, .rb-gradient),
+[data-anim-hero="off"] :is(.rb-shiny, .rb-gradient)[data-rb-hero] {
+  animation: none;
+}
+/* Forced colors drops background images: fall back to plain system text. */
+@media (forced-colors: active) {
+  .rb-shiny,
+  .rb-gradient {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* ── SpotlightLayer: pointer / focus spotlight inside cards ─────────────────────────────── */
+.rb-spot,
+.rb-spot-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out-quint);
+}
+.rb-spot {
+  z-index: -1;
+  background: radial-gradient(var(--rb-size, 380px) circle at var(--rb-x, 50%) var(--rb-y, 50%), rgb(212 188 138 / 0.09), rgb(91 140 255 / 0.04) 45%, transparent 70%);
+}
+.rb-spot-rim {
+  z-index: 1;
+  padding: 1px;
+  background: radial-gradient(calc(var(--rb-size, 380px) * 0.6) circle at var(--rb-x, 50%) var(--rb-y, 50%), rgb(212 188 138 / 0.55), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-rb-spot="on"] > :is(.rb-spot, .rb-spot-rim) {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .rb-spot,
+  .rb-spot-rim {
+    display: none;
+  }
+}
+[data-anim="off"] :is(.rb-spot, .rb-spot-rim),
+[data-anim-hover="none"] :is(.rb-spot, .rb-spot-rim) {
+  display: none;
+}
+
+/* ── AuroraBackdrop: decorative WebGL layer, faded in once the first frame is drawn ────── */
+.rb-aurora {
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out-quint);
+}
+.rb-aurora[data-ready] {
+  opacity: 1;
+}
