@@ -11,11 +11,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Leading PR Agency for Founders & Top Brands | Pressiqa", template: "%s | Pressiqa" },
   description: site.description,
-  icons: { icon: "/favicon.ico" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070a12",
+  themeColor: "#0b0b0f",
   colorScheme: "dark",
 };
 
