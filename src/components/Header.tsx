@@ -186,7 +186,10 @@ export function Header({ items, brandName, email, cta, config }: {
   /** Header builder settings (setting key site_header). Absent = the default look. */
   config?: HeaderSettings | null;
 }) {
-  const pathname = usePathname();
+  // Nav hrefs end in "/" (trailingSlash). On Vercel the server render can see the path without it,
+  // which made the active link differ between server and client (React hydration error #418).
+  const rawPath = usePathname() || "/";
+  const pathname = rawPath.endsWith("/") ? rawPath : `${rawPath}/`;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);

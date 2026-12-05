@@ -203,9 +203,15 @@ function clip(s: string, n = 180) {
   return s.length > n ? s.slice(0, n - 3).replace(/\s+\S*$/, "") + "…" : s;
 }
 
+/**
+ * Publish dates are stored as midnight Pakistan time (the editors' zone). Format them in that zone, not
+ * the server's: Vercel runs in UTC, which showed every post one day early ("Nov 26" for Nov 27).
+ */
+const CONTENT_TIME_ZONE = "Asia/Karachi";
+
 function formatDate(isoDate: string | null) {
   if (!isoDate) return "";
-  return new Date(isoDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return new Date(isoDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: CONTENT_TIME_ZONE });
 }
 
 function titleCase(s: string) {
