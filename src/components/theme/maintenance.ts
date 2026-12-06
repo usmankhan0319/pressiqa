@@ -16,7 +16,7 @@ const g = globalThis as unknown as { __pqMaintenance?: { at: number; value: Main
 async function readMaintenance(): Promise<Maintenance> {
   const hit = g.__pqMaintenance;
   if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
-  let value: Maintenance = { enabled: false, title: "", message: "", retryAfterMinutes: 30, brand: "Pressiqa" };
+  let value: Maintenance = { enabled: false, title: "", message: "", retryAfterMinutes: 30, brand: "Shehriqa" };
   try {
     const t = schema.websiteSettings;
     const rows = await db.select({ key: t.key, value: t.value }).from(t).where(inArray(t.key, ["config_maintenance", "maintenance", "brand"]));
@@ -29,7 +29,7 @@ async function readMaintenance(): Promise<Maintenance> {
       title: s(m.title, "We'll be right back", 200),
       message: s(m.message, "The site is undergoing scheduled maintenance. Please check back shortly.", 2000),
       retryAfterMinutes: mins,
-      brand: s(v.brand?.name, "Pressiqa", 80),
+      brand: s(v.brand?.name, "Shehriqa", 80),
     };
   } catch {
     // Database unreachable or table missing: never lock visitors out because of it.

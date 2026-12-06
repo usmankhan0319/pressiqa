@@ -15,7 +15,7 @@ export function JsonLd({ data }: { data: object | object[] }) {
 /** Metadata for a CMS document: seoTitle/seoDescription/ogImage, canonical URL, Open Graph and Twitter card. */
 export function pageMetadata(p: Pick<Page, "seoTitle" | "title" | "description" | "path" | "ogImage" | "kind"> & { publishedAt?: string | null; updatedAt?: string }, opts: { title?: string; description?: string } = {}): Metadata {
   let title = opts.title || p.seoTitle || p.title || site.name;
-  if (!/pressiqa/i.test(title) && title.length <= 50) title = `${title} | Pressiqa`;
+  if (!/shehriqa/i.test(title) && title.length <= 50) title = `${title} | Shehriqa`;
   const description = opts.description || p.description || site.description;
   const images = p.ogImage ? [{ url: p.ogImage }] : undefined;
   return {

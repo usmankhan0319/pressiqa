@@ -89,7 +89,7 @@ export async function DetailPage({ page, crumbs, label }: { page: Page; crumbs: 
         </div>
         {pubName && (
           <p className="mt-8 max-w-md text-[12.5px] leading-relaxed text-muted">
-            Pressiqa is an independent PR agency and is not affiliated with {pubName}.
+            Shehriqa is an independent PR agency and is not affiliated with {pubName}.
           </p>
         )}
       </PageHero>

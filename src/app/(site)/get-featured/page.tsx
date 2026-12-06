@@ -12,9 +12,9 @@ import { getFaqs, getSettings, getShowcasePublications, listCaseStudies, listPub
 export const revalidate = 60;
 
 const DESCRIPTION =
-  "Apply to get featured with Pressiqa. Tell us your story and the outlets you want, and a PR strategist will map the angles, publications, and timeline that fit your goal.";
+  "Apply to get featured with Shehriqa. Tell us your story and the outlets you want, and a PR strategist will map the angles, publications, and timeline that fit your goal.";
 
-export const metadata: Metadata = staticMetadata("/get-featured/", "Get Featured in Top Publications | Pressiqa", DESCRIPTION);
+export const metadata: Metadata = staticMetadata("/get-featured/", "Get Featured in Top Publications | Shehriqa", DESCRIPTION);
 
 export default async function GetFeatured() {
   await requireFeature("getFeatured");
@@ -70,7 +70,7 @@ export default async function GetFeatured() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-[12px] leading-relaxed text-muted">Pressiqa is an independent PR agency, not affiliated with these publications.</p>
+                <p className="mt-6 text-[12px] leading-relaxed text-muted">Shehriqa is an independent PR agency, not affiliated with these publications.</p>
               </div>
             )}
           </div>

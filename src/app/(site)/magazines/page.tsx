@@ -19,7 +19,7 @@ export default async function PublicationsIndex() {
       label="Publications"
       stats={settings.stats}
       listTitle={`Get featured in ${items.length} leading publications`}
-      listIntro="From global business titles to lifestyle, tech, and trade press. Pick a publication to see how we approach coverage there. Pressiqa is an independent agency, not affiliated with these outlets."
+      listIntro="From global business titles to lifestyle, tech, and trade press. Pick a publication to see how we approach coverage there. Shehriqa is an independent agency, not affiliated with these outlets."
       keep={(s) => s.items.some((i) => i.href?.startsWith("/case-studies/"))}
     >
       <SimpleGrid items={items} placeholder="Search publications" />

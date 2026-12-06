@@ -1,15 +1,17 @@
 export const site = {
-  name: "Pressiqa",
-  url: "https://pressiqa.com",
+  name: "Shehriqa",
+  // Canonical origin for SEO (canonical links, sitemap, robots, JSON-LD). SITE_URL is set per environment
+  // (today the Vercel URL); the fallback is the planned domain.
+  url: (process.env.SITE_URL || "https://shehriqa.com").replace(/\/+$/, ""),
   tagline: "The PR agency that turns press into profit",
   description:
-    "Pressiqa is an international PR agency turning press features into authority, inbound leads, and business growth that scales over time.",
+    "Shehriqa is an international PR agency turning press features into authority, inbound leads, and business growth that scales over time.",
   // The live site's "Talk to PR Expert" link (310 of 311 pages). TODO(owner): confirm it is current, or swap in a
   // company-owned scheduling link.
   bookingUrl: "https://calendly.com/ushna-r/strategy-call/",
   // TODO(owner): add a real phone number; the live site has none.
   phone: null as string | null,
-  email: "hey@pressiqa.com",
+  email: "hey@shehriqa.com",
   stats: [
     { value: "2,500+", label: "Clients served" },
     { value: "45+", label: "Countries" },
@@ -22,10 +24,10 @@ export const site = {
     { city: "London", country: "United Kingdom", address: "11 Broadway, London SW1H 0AZ" },
   ],
   team: [
-    { dept: "Inquiries", name: "Peter Muller", role: "Manager, Inquiries", email: "hey@pressiqa.com" },
-    { dept: "Partners", name: "Kevin Homan", role: "VP, Partnerships", email: "partnership@pressiqa.com" },
-    { dept: "Sales", name: "Xiomara Wilson", role: "VP, Sales", email: "xiomara@pressiqa.com" },
-    { dept: "Press", name: "Ushna R.", role: "Manager, Public Relations", email: "ushna@pressiqa.com" },
+    { dept: "Inquiries", name: "Peter Muller", role: "Manager, Inquiries", email: "hey@shehriqa.com" },
+    { dept: "Partners", name: "Kevin Homan", role: "VP, Partnerships", email: "partnership@shehriqa.com" },
+    { dept: "Sales", name: "Xiomara Wilson", role: "VP, Sales", email: "xiomara@shehriqa.com" },
+    { dept: "Press", name: "Ushna R.", role: "Manager, Public Relations", email: "ushna@shehriqa.com" },
   ],
   socials: [
     { label: "LinkedIn", href: "https://linkedin.com/company/pressiqa" },

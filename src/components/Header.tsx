@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { HeaderSettings, NavNode } from "@/lib/content";
 import { ArrowIcon, Button, cx } from "./ui";
 
-export function Logo({ className, name = "Pressiqa", image }: {
+export function Logo({ className, name = "Shehriqa", image }: {
   className?: string;
   name?: string;
   /** Logo file from the header/footer builder; the serif wordmark shows when absent or showWordmark. */

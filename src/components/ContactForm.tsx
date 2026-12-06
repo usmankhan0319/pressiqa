@@ -29,7 +29,7 @@ export function ContactForm({ services, email, compact, className }: { services:
     <form
       ref={formRef}
       noValidate={false}
-      aria-label="Contact Pressiqa"
+      aria-label="Contact Shehriqa"
       onSubmit={(e) => {
         e.preventDefault();
         submit({ ...formJson(e.currentTarget), page: pathname, attribution: collectAttribution(pathname) });

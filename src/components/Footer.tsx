@@ -25,7 +25,7 @@ export function Footer({ items, settings, config }: { items: NavNode[]; settings
         {show.newsletter && (
         <div className="grid gap-10 border-b border-line py-14 md:grid-cols-[1.1fr_1fr] md:items-end">
           <div>
-            <p className="eyebrow">The Pressiqa brief</p>
+            <p className="eyebrow">The Shehriqa brief</p>
             <p className="font-display mt-4 max-w-md text-[clamp(1.8rem,3vw,2.4rem)] leading-[1.08] text-fg">
               Press and PR insights, <span className="accent">in your inbox.</span>
             </p>

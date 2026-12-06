@@ -263,7 +263,7 @@ function Markets({ s }: { s: SectionData }) {
   const places = [...new Set(it.text.filter((t) => t.length <= 60))];
   return (
     <Container>
-      <SectionHead eyebrow="Our reach" title={s.heading || "Pressiqa reaches every market that matters"} intro={lead[0]} />
+      <SectionHead eyebrow="Our reach" title={s.heading || "Shehriqa reaches every market that matters"} intro={lead[0]} />
       <ul data-reveal className="flex flex-wrap gap-2">
         {places.map((p) => (
           <li key={p} className="rounded-[4px] border border-line-strong px-4 py-2 text-[14px] text-fg-2">{p}</li>

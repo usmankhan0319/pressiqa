@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata(page, { title: page.seoTitle || settings.seo.defaultTitle });
 }
 
-/** "Why Pressiqa" reasons are stored on the home page row as alternating title/text lines. */
+/** "Why Shehriqa" reasons are stored on the home page row as alternating title/text lines. */
 function reasonsFrom(page: Page | null) {
   const s = page?.sections.find((x) => x.cls.includes("wc-sec"));
   const lines = s?.intro ?? [];
@@ -203,10 +203,10 @@ export default async function Home() {
         </Section>
       )}
 
-      {/* d. Why Pressiqa + statistics */}
+      {/* d. Why Shehriqa + statistics */}
       <Section tone="surface" id="why">
         <Container>
-          <SectionHead eyebrow="Why Pressiqa" title={whyHeading || "Why the world's most driven founders choose Pressiqa"} intro={`Since ${settings.stats.find((s) => /found/i.test(s.label))?.value ?? "2018"}, we've measured our work by what it does for your business, not by the number of press releases sent.`} />
+          <SectionHead eyebrow="Why Shehriqa" title={whyHeading || "Why the world's most driven founders choose Shehriqa"} intro={`Since ${settings.stats.find((s) => /found/i.test(s.label))?.value ?? "2018"}, we've measured our work by what it does for your business, not by the number of press releases sent.`} />
           {settings.stats.length > 0 && (
             <dl data-reveal className="hairline-grid grid-cols-2 md:grid-cols-3 [&>*]:bg-surface">
               {settings.stats.map((s) => (
@@ -315,7 +315,7 @@ export default async function Home() {
             <SectionHead
               eyebrow="Testimonials"
               title="Hear it from the founders we've helped"
-              intro="Unscripted video reviews and written feedback from Pressiqa clients."
+              intro="Unscripted video reviews and written feedback from Shehriqa clients."
               action={<Button href="/client-testimonials/" variant="outline" size="sm">All testimonials</Button>}
             />
             <VideoTestimonials videos={testimonials.videos} />

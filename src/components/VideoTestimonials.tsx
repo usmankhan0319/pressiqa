@@ -9,7 +9,7 @@ import { Img, cx } from "./ui";
 const YOUTUBE_EMBED = /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]+(?:\?.*)?$/;
 const isYouTube = (v: Video) => YOUTUBE_EMBED.test(v.video);
 // Restored YouTube rows carry a placeholder author; never show it as if it were a real name.
-const PLACEHOLDER_NAME = "Pressiqa client";
+const PLACEHOLDER_NAME = "Shehriqa client";
 const hasName = (v: Video) => Boolean(v.name) && v.name !== PLACEHOLDER_NAME;
 const embedSrc = (url: string) => `${url}${url.includes("?") ? "&" : "?"}autoplay=1&rel=0&playsinline=1`;
 
@@ -35,7 +35,7 @@ export function VideoTestimonials({ videos, layout = "scroll", youtube = false }
 
   const poster = (v: Video, imgSizes: string) => {
     const named = hasName(v);
-    const role = v.position || (named ? "Pressiqa client" : "");
+    const role = v.position || (named ? "Shehriqa client" : "");
     return (
       <motion.button
         key="poster"

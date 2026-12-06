@@ -25,7 +25,7 @@ export default async function BlogIndex() {
           <h2 id="nl-title" className="font-display mt-5 text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.08] text-fg">
             Get new articles <span className="accent">in your inbox.</span>
           </h2>
-          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">Practical PR, media, and visibility advice from the Pressiqa team. Unsubscribe anytime.</p>
+          <p className="mt-3 max-w-md text-[15px] leading-relaxed text-muted">Practical PR, media, and visibility advice from the Shehriqa team. Unsubscribe anytime.</p>
         </div>
         <NewsletterForm source="blog" email={settings.contact.email} />
       </aside>

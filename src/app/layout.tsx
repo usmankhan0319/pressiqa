@@ -9,7 +9,7 @@ const display = Instrument_Serif({ variable: "--font-display", subsets: ["latin"
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Leading PR Agency for Founders & Top Brands | Pressiqa", template: "%s | Pressiqa" },
+  title: { default: "Leading PR Agency for Founders & Top Brands | Shehriqa", template: "%s | Shehriqa" },
   description: site.description,
 };
 

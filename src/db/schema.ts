@@ -1,5 +1,5 @@
 /**
- * Pressiqa database schema (PostgreSQL, Drizzle ORM).
+ * Shehriqa database schema (PostgreSQL, Drizzle ORM).
  * This file is the single source of truth for tables; migrations in /drizzle are generated from it
  * with `npm run db:generate`. See DATABASE.md for the entity overview.
  */

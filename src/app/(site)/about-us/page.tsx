@@ -29,7 +29,7 @@ export default async function About() {
   const featuredFirst = [...cases.filter((c) => c.featured), ...cases.filter((c) => !c.featured)];
   return (
     <>
-      <PageHero eyebrow={page.eyebrow ?? "About Pressiqa"} title={page.title} subtitle={page.subtitle} image={page.image} imageAlt="The Pressiqa team" stats={settings.stats} crumbs={crumbs} />
+      <PageHero eyebrow={page.eyebrow ?? "About Shehriqa"} title={page.title} subtitle={page.subtitle} image={page.image} imageAlt="The Shehriqa team" stats={settings.stats} crumbs={crumbs} />
       <PublicationMarquee />
       <Sections sections={sections} />
       {features.testimonials && videos.length > 0 && (
@@ -41,7 +41,7 @@ export default async function About() {
         </Section>
       )}
       <CaseGrid cases={featuredFirst} />
-      <CtaBand title="Want the Pressiqa team to put you in the spotlight?" />
+      <CtaBand title="Want the Shehriqa team to put you in the spotlight?" />
       <JsonLd data={breadcrumbLd(crumbs)} />
     </>
   );
