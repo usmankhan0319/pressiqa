@@ -12,15 +12,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return pageMetadata(await requirePage("/contact-us/"));
 }
 
-const steps = [
-  ["Tell us your goal", "A few lines about you and what you want coverage to achieve."],
-  ["Get a media plan", "We reply within one business day with outlets, angles, and next steps."],
-  ["Approve and go live", "You review and approve every piece of content before it is published."],
-];
-
 export default async function Contact() {
   const [page, settings, services, { getFeatured }] = await Promise.all([requirePage("/contact-us/"), getSettings(), listServices(), getFeatureToggles()]);
-  const { team, offices, email, phone } = settings.contact;
+  const { team, offices, email, phone, steps, emailPrompt, teamEyebrow, teamTitle, officesEyebrow, officesTitle } = settings.contact;
   const crumbs = [{ label: "Contact", href: "/contact-us/" }];
   const faq = faqLd(page.faqs);
   return (
@@ -34,9 +28,10 @@ export default async function Contact() {
               <Eyebrow>{page.eyebrow ?? "Contact us"}</Eyebrow>
               <Headline as="h1" text={page.title} accentWords={2} className="mt-7 text-[clamp(2.5rem,5vw,4.3rem)] leading-[1.02] text-fg" />
               {page.subtitle && <p className="mt-7 max-w-md text-[17px] leading-relaxed text-fg-2/85">{page.subtitle}</p>}
+              {steps.length > 0 && (
               <ol className="mt-12 border-t border-line">
-                {steps.map(([t, d], i) => (
-                  <li key={t} className="flex gap-5 border-b border-line py-5">
+                {steps.map(({ title: t, text: d }, i) => (
+                  <li key={`${i}-${t}`} className="flex gap-5 border-b border-line py-5">
                     <span className="font-display text-[26px] leading-none text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     <span>
                       <span className="block font-medium text-fg">{t}</span>
@@ -45,8 +40,9 @@ export default async function Contact() {
                   </li>
                 ))}
               </ol>
+              )}
               <div className="mt-10 space-y-2 text-[15px]">
-                <p className="text-muted">Prefer email? <a href={`mailto:${email}`} className="link-draw text-fg hover:text-gold">{email}</a></p>
+                <p className="text-muted">{emailPrompt} <a href={`mailto:${email}`} className="link-draw text-fg hover:text-gold">{email}</a></p>
                 {phone && <p className="text-muted">Phone: <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="link-draw text-fg hover:text-gold">{phone}</a></p>}
                 {getFeatured && (
                 <p className="text-muted">
@@ -68,7 +64,7 @@ export default async function Contact() {
       {team.length > 0 && (
         <Section>
           <Container>
-            <SectionHead eyebrow="Our team" title="Talk to the right person directly" />
+            <SectionHead eyebrow={teamEyebrow} title={teamTitle} />
             <ul className="hairline-grid sm:grid-cols-2 lg:grid-cols-4">
               {team.map((m) => (
                 <li key={m.email}>
@@ -88,7 +84,7 @@ export default async function Contact() {
       {offices.length > 0 && (
         <Section tone="surface">
           <Container>
-            <SectionHead eyebrow="Offices" title="An international PR network with global reach" />
+            <SectionHead eyebrow={officesEyebrow} title={officesTitle} />
             <div className="hairline-grid md:grid-cols-3 [&>*]:bg-surface">
               {offices.map((o) => (
                 <address key={o.city} className="p-8 not-italic md:p-10">

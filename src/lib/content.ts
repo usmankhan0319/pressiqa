@@ -155,12 +155,38 @@ export type NavNode = {
 
 export type Team = { dept: string; name: string; role: string; email: string };
 export type Office = { city: string; country: string; address: string };
+export type ContactStep = { title: string; text: string };
+/** Contact page copy used when Settings → Contact leaves a field unset (the admin shows the same defaults). */
+export const CONTACT_PAGE_DEFAULTS = {
+  steps: [
+    { title: "Tell us your goal", text: "A few lines about you and what you want coverage to achieve." },
+    { title: "Get a media plan", text: "We reply within one business day with outlets, angles, and next steps." },
+    { title: "Approve and go live", text: "You review and approve every piece of content before it is published." },
+  ] as ContactStep[],
+  emailPrompt: "Prefer email?",
+  teamEyebrow: "Our team",
+  teamTitle: "Talk to the right person directly",
+  officesEyebrow: "Offices",
+  officesTitle: "An international PR network with global reach",
+};
 export type SiteSettings = {
   /** contact.bookingUrl: the primary "Talk to a PR expert" booking link (http(s) only), null when unset. */
   /** Only well-formed IDs survive, so a bad value in Settings can never inject markup into the page. */
   analytics: { ga4Id: string | null; clarityId: string | null };
   brand: { name: string; tagline: string; description: string; logoUrl: string | null };
-  contact: { email: string; phone: string | null; bookingUrl: string | null; team: Team[]; offices: Office[] };
+  contact: {
+    email: string;
+    phone: string | null;
+    bookingUrl: string | null;
+    team: Team[];
+    offices: Office[];
+    steps: ContactStep[];
+    emailPrompt: string;
+    teamEyebrow: string;
+    teamTitle: string;
+    officesEyebrow: string;
+    officesTitle: string;
+  };
   social: { label: string; href: string }[];
   stats: Stat[];
   cta: { label: string; href: string; finalTitle: string | null; finalButton: string | null };
@@ -281,6 +307,8 @@ function live(t: { status: AnyColumn; publishedAt: AnyColumn; deletedAt: AnyColu
 
 /* ───────────────────────── settings & navigation ───────────────────────── */
 
+const textOr = (v: unknown, fallback: string) => (typeof v === "string" && v.trim() ? v.trim() : fallback);
+
 export const getSettings = unstable_cache(
   async (): Promise<SiteSettings> => {
     const rows = await db
@@ -312,6 +340,15 @@ export const getSettings = unstable_cache(
         bookingUrl: safeHref(contact.bookingUrl),
         team: Array.isArray(contact.team) ? contact.team : [],
         offices: Array.isArray(contact.offices) ? contact.offices : [],
+        // Unset (never saved) → default steps; an empty list saved in the admin hides them.
+        steps: Array.isArray(contact.steps)
+          ? contact.steps.filter((x: Partial<ContactStep>) => typeof x?.title === "string" && x.title && typeof x.text === "string")
+          : CONTACT_PAGE_DEFAULTS.steps,
+        emailPrompt: textOr(contact.emailPrompt, CONTACT_PAGE_DEFAULTS.emailPrompt),
+        teamEyebrow: textOr(contact.teamEyebrow, CONTACT_PAGE_DEFAULTS.teamEyebrow),
+        teamTitle: textOr(contact.teamTitle, CONTACT_PAGE_DEFAULTS.teamTitle),
+        officesEyebrow: textOr(contact.officesEyebrow, CONTACT_PAGE_DEFAULTS.officesEyebrow),
+        officesTitle: textOr(contact.officesTitle, CONTACT_PAGE_DEFAULTS.officesTitle),
       },
       social: Array.isArray(v.social) ? v.social.filter((s: { href?: string }) => s?.href) : [],
       stats: Array.isArray(v.stats) ? v.stats.filter((s: Stat) => s?.value && s?.label) : [],
